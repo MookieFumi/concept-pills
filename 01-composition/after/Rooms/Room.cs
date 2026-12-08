@@ -6,10 +6,8 @@ public sealed class Room(string name, int capacity, params IEquipment[] equipmen
 
     public int Capacity { get; } = capacity;
 
-    public IReadOnlyCollection<IEquipment> Equipment { get; } = equipment;
-
-    public T? Find<T>() where T : class, IEquipment
+    public IEnumerable<string> Prepare()
     {
-        return Equipment.OfType<T>().FirstOrDefault();
+        return equipment.Select(item => item.Prepare(Name));
     }
 }

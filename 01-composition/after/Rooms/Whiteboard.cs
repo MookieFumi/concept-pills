@@ -2,10 +2,8 @@ namespace After.Rooms;
 
 public sealed class Whiteboard : IEquipment
 {
-    public string Name => "Whiteboard";
-
-    public string Capture()
+    public string Prepare(string roomName)
     {
-        return $"{Name}: captured";
+        return $"{roomName}: whiteboard captured";
     }
 }

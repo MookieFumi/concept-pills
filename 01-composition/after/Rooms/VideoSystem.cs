@@ -2,10 +2,8 @@ namespace After.Rooms;
 
 public sealed class VideoSystem : IEquipment
 {
-    public string Name => "Video system";
-
-    public string StartCall(string meetingLink)
+    public string Prepare(string roomName)
     {
-        return $"{Name}: call started at {meetingLink}";
+        return $"{roomName}: call started at https://meet.example/{roomName.ToLowerInvariant()}";
     }
 }
