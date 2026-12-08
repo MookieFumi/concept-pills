@@ -4,18 +4,13 @@ namespace Catering;
 
 internal sealed class CateringApi(IReservationsApi reservations) : ICateringApi
 {
-    public string Order(Guid bookingId, string menu)
+    public string Order(Guid bookingId, int people, string menu)
     {
-        var booking = reservations.Find(bookingId);
-
-        if (booking is null)
+        if (!reservations.TryChangeAttendees(bookingId, people))
         {
-            return "No such reservation";
+            return $"{people} people do not fit: nothing ordered";
         }
 
-        // Catering can read the summary and decide for itself, but cannot touch the reservation.
-        return booking.RoomName == "Berlin"
-            ? "Berlin has no kitchen: nothing ordered"
-            : $"Ordered {menu} for {booking.RoomName}";
+        return $"Ordered {people} x {menu}";
     }
 }

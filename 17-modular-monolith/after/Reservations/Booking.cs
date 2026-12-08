@@ -1,15 +1,23 @@
 namespace Reservations;
 
-internal sealed class Booking(Guid id, string roomName)
+internal sealed class Booking(Guid id, string roomName, int capacity)
 {
     public Guid Id { get; } = id;
 
     public string RoomName { get; } = roomName;
 
-    public bool IsCancelled { get; private set; }
+    public int Capacity { get; } = capacity;
 
-    public void Cancel()
+    public int Attendees { get; private set; }
+
+    public bool TryChangeAttendees(int attendees)
     {
-        IsCancelled = true;
+        if (attendees > Capacity)
+        {
+            return false;
+        }
+
+        Attendees = attendees;
+        return true;
     }
 }

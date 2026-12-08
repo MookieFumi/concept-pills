@@ -1,10 +1,12 @@
 namespace Before.Reservations;
 
-public sealed class Booking(Guid id, string roomName)
+public sealed class Booking(Guid id, string roomName, int capacity, int attendees)
 {
     public Guid Id { get; } = id;
 
     public string RoomName { get; } = roomName;
 
-    public bool IsCancelled { get; set; }
+    public int Capacity { get; } = capacity;
+
+    public int Attendees { get; set; } = attendees;
 }
